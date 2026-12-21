@@ -745,10 +745,6 @@ html[lang="zh-CN"] .hero-title em {
   transition: none;
 }
 
-.quest-card.is-swapping .quest-card__inner {
-  animation: cardSwap 0.55s ease;
-}
-
 .quest-card__face {
   position: absolute;
   inset: 0;
@@ -3944,21 +3940,6 @@ html[lang="zh-CN"] .quest-stamp {
   50% {
     transform: translateY(-8px) rotate(10deg);
     opacity: 0.9;
-  }
-}
-
-@keyframes cardSwap {
-  0% {
-    transform: rotateY(180deg) rotateZ(0deg) scale(1);
-    filter: brightness(1);
-  }
-  45% {
-    transform: rotateY(180deg) rotateZ(-2.2deg) scale(0.97);
-    filter: brightness(1.16);
-  }
-  100% {
-    transform: rotateY(180deg) rotateZ(0deg) scale(1);
-    filter: brightness(1);
   }
 }
 

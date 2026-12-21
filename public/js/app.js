@@ -488,18 +488,6 @@ async function drawMission(redraw = false) {
     state.drawing = false;
     updateQuestUI();
 
-    if (hadActive) {
-      const card = $('quest-card');
-      if (card) {
-        card.classList.add('is-swapping');
-        card.addEventListener(
-          'animationend',
-          () => card.classList.remove('is-swapping'),
-          { once: true },
-        );
-      }
-    }
-
     api('/api/events', {
       method: 'POST',
       body: { type: redraw ? 'redraw' : 'draw', missionId: mission.id },
