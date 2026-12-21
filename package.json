@@ -11,7 +11,6 @@
     "check": "node --check server.js && node --check lib/missions.js",
     "pages:build": "node scripts/build-pages.mjs",
     "seed:generate": "node scripts/generate-worker-seed.mjs",
-    "cloudflare:dev": "cd cloudflare && wrangler pages dev dist",
     "cloudflare:deploy": "cd cloudflare && wrangler pages deploy dist --project-name todays-mission-backend"
   },
   "engines": {
