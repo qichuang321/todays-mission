@@ -1,0 +1,23 @@
+{
+  "name": "todays-mission",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Today's Mission — Happiness Quest Guild, a small bilingual happiness project for the school community.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node scripts/smoke-test.mjs",
+    "check": "node --check server.js && node --check lib/missions.js",
+    "pages:build": "node scripts/build-pages.mjs",
+    "seed:generate": "node scripts/generate-worker-seed.mjs",
+    "cloudflare:dev": "cd cloudflare && wrangler pages dev dist",
+    "cloudflare:deploy": "cd cloudflare && wrangler pages deploy dist --project-name todays-mission-backend"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+screenshots/
+/dist/
+.wrangler/
+.tmp/
+miniflare-email-store/
+.dev.vars
+*.log
+
+# Local runtime data: database, uploaded photos and the generated admin key
+data/guild.sqlite
+data/guild.sqlite-shm
+data/guild.sqlite-wal
+data/uploads/*
+!data/uploads/.gitkeep
+data/admin-key.txt
+data/worker-admin-key.txt

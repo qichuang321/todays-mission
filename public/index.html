@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Today's Mission — Happiness Quest Guild</title>
+    <meta
+      name="description"
+      content="Today's Mission is a small happiness project: draw a daily quest, share a tiny moment, and help our school community feel a little more connected."
+    />
+    <meta name="theme-color" content="#f5ecd9">
+    <meta property="og:title" content="Today's Mission — Happiness Quest Guild" />
+    <meta
+      property="og:description"
+      content="One small quest. A lighter day. Draw a daily mission, do it in your own way, and pass a little joy on."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link
+      rel="preload"
+      href="./assets/fonts/cormorant-garamond-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="./assets/fonts/nunito-sans-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./config.js"></script>
+    <script src="./vendor/qrcode.js"></script>
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#/" data-link aria-label="Today's Mission — Happiness Quest Guild">
+          <span class="brand__mark" data-icon="brandMark"></span>
+          <span class="brand__text">
+            <span class="brand__name">Today's Mission</span>
+            <span class="brand__sub" data-i18n="brand.sub">Happiness Quest Guild</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" data-i18n-attr="aria-label:nav.aria" aria-label="Primary navigation">
+          <a href="#/" data-link data-nav="draw" data-i18n="nav.draw">Daily Quest</a>
+          <a href="#/community" data-link data-nav="community" data-i18n="nav.community">Community</a>
+          <a href="#/submit" data-link data-nav="submit" data-i18n="nav.submit">Submit a Mission</a>
+          <a href="#/log" data-link data-nav="log" data-i18n="nav.log">Quest Log</a>
+          <a href="#/poster" data-link data-nav="poster" data-i18n="nav.poster">Guild Poster</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="lang-toggle"
+            id="lang-toggle"
+            type="button"
+            data-i18n-attr="aria-label:language.aria"
+            aria-label="Switch to Chinese"
+          >
+            <span data-lang-label="zh">中文</span>
+            <span class="lang-toggle__divider" aria-hidden="true">/</span>
+            <span data-lang-label="en">EN</span>
+          </button>
+          <button
+            class="icon-button header-share"
+            type="button"
+            data-open-compose
+            data-i18n-attr="aria-label:header.shareAria"
+            aria-label="Share a moment on the community board"
+          >
+            <span data-icon="edit"></span>
+          </button>
+          <button class="btn btn--small btn--primary header-share-text" type="button" data-open-compose>
+            <span data-icon="edit"></span>
+            <span data-i18n="header.share">Share a moment</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="site-main" tabindex="-1"></main>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="site-footer__inner">
+        <div class="footer-brand">
+          <span class="footer-brand__mark" data-icon="brandMark"></span>
+          <div>
+            <p class="footer-brand__name" data-i18n="footer.project">Happiness Project · Today's Mission</p>
+            <p class="footer-brand__credit" data-i18n="footer.credit">
+              A Happiness Project by Steven, Shawn &amp; Jay
+            </p>
+          </div>
+        </div>
+        <div class="footer-copy">
+          <p data-i18n="footer.note">
+            No accounts. No rankings. No comments. Just small moments that make school feel more human.
+          </p>
+          <p class="footer-copy__safety" data-i18n="footer.safety">
+            All participation is voluntary. Photos of other people need their permission.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#/poster" data-link data-i18n="footer.posterLink">Print poster</a>
+          <a href="./admin.html" data-i18n="footer.guildLink">Guild team</a>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="bottom-nav" id="bottom-nav" data-i18n-attr="aria-label:nav.aria" aria-label="Primary navigation">
+      <a href="#/" data-link data-nav="draw">
+        <span class="bottom-nav__icon" data-icon="draw"></span>
+        <span data-i18n="nav.draw">Daily Quest</span>
+      </a>
+      <a href="#/community" data-link data-nav="community">
+        <span class="bottom-nav__icon" data-icon="community"></span>
+        <span data-i18n="nav.community">Community</span>
+      </a>
+      <a href="#/submit" data-link data-nav="submit">
+        <span class="bottom-nav__icon" data-icon="submit"></span>
+        <span data-i18n="nav.submitShort">Submit</span>
+      </a>
+      <a href="#/log" data-link data-nav="log">
+        <span class="bottom-nav__icon" data-icon="log"></span>
+        <span data-i18n="nav.log">Quest Log</span>
+      </a>
+    </nav>
+
+    <dialog class="modal compose-modal" id="compose-dialog" aria-labelledby="compose-title">
+      <div class="modal__panel compose-panel">
+        <button
+          class="modal__close"
+          type="button"
+          data-close-dialog
+          data-i18n-attr="aria-label:actions.close"
+          aria-label="Close"
+        >
+          <span data-icon="x"></span>
+        </button>
+
+        <div class="compose-heading">
+          <span class="eyebrow" data-i18n="compose.eyebrow">Share a moment</span>
+          <h2 id="compose-title" data-i18n="compose.title">What stayed with you?</h2>
+          <p data-i18n="compose.sub">Keep it anonymous. A few honest words are enough.</p>
+        </div>
+
+        <form id="compose-form" novalidate>
+          <div class="form-field">
+            <label for="compose-mission" data-i18n="compose.missionLabel">Mission</label>
+            <div class="select-wrap">
+              <select id="compose-mission" name="missionId" required></select>
+              <span class="select-wrap__icon" data-icon="chevronDown"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label for="compose-text" data-i18n="compose.textLabel">What happened?</label>
+              <span class="char-count" id="compose-count">0/600</span>
+            </div>
+            <textarea
+              id="compose-text"
+              name="text"
+              rows="4"
+              maxlength="600"
+              required
+              data-i18n-attr="placeholder:compose.placeholder"
+              placeholder="I did… / I noticed… / It felt…"
+            ></textarea>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label" data-i18n="compose.photoLabel">One photo (optional)</span>
+            <div class="photo-field">
+              <label class="upload-drop" id="upload-drop" for="compose-photo">
+                <span class="upload-drop__icon" data-icon="camera"></span>
+                <span class="upload-drop__text">
+                  <strong id="upload-label" data-i18n="compose.photoChoose">Choose a photo</strong>
+                  <small data-i18n="compose.photoHint">JPG, PNG or WebP · one image per day</small>
+                </span>
+                <input
+                  id="compose-photo"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                >
+              </label>
+              <div class="photo-preview" id="photo-preview" hidden>
+                <img id="photo-preview-img" alt="" data-i18n-attr="alt:community.photoAlt">
+                <div class="photo-preview__meta">
+                  <span id="photo-name"></span>
+                  <button class="text-button" id="photo-remove" type="button" data-i18n="compose.photoRemove">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+            <label class="checkbox-row" id="permission-row" hidden>
+              <input id="compose-permission" type="checkbox">
+              <span data-i18n="compose.permissionLabel">
+                I have permission from anyone shown in this photo.
+              </span>
+            </label>
+          </div>
+
+          <p class="form-note">
+            <span data-icon="shield"></span>
+            <span data-i18n="compose.moderationNote">
+              Posts are reviewed by the Guild before they appear. Comments stay closed.
+            </span>
+          </p>
+          <p class="form-error" id="compose-error" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button class="btn btn--ghost" type="button" data-close-dialog data-i18n="actions.cancel">
+              Cancel
+            </button>
+            <button class="btn btn--primary" id="compose-submit" type="submit">
+              <span data-icon="share"></span>
+              <span
+                data-button-label
+                data-label-idle="compose.submit"
+                data-label-busy="compose.submitting"
+                data-i18n="compose.submit"
+              >Send for review</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="modal confirm-modal" id="confirm-dialog" aria-labelledby="confirm-title">
+      <div class="modal__panel confirm-panel">
+        <h2 id="confirm-title" data-i18n="actions.confirm">Confirm</h2>
+        <p id="confirm-message"></p>
+        <div class="form-actions">
+          <button class="btn btn--ghost" id="confirm-cancel" type="button" data-i18n="actions.cancel">
+            Cancel
+          </button>
+          <button class="btn btn--danger" id="confirm-ok" type="button" data-i18n="actions.delete">
+            Delete
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Shared image">
+      <button
+        class="lightbox__close"
+        type="button"
+        data-close-lightbox
+        data-i18n-attr="aria-label:community.closeImage"
+        aria-label="Close image"
+      >
+        <span data-icon="x"></span>
+      </button>
+      <img id="lightbox-img" alt="">
+      <p id="lightbox-caption"></p>
+    </dialog>
+
+    <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  </body>
+</html>

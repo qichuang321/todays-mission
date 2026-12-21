@@ -1,0 +1,16 @@
+name = "todays-mission-backend"
+compatibility_date = "2026-12-21"
+pages_build_output_dir = "./dist"
+
+[vars]
+SITE_TZ = "Asia/Shanghai"
+PUBLIC_SITE_URL = "https://qichuang321.github.io/todays-mission/"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "todays-mission"
+database_id = "ca675d93-4119-4538-82d0-9c9699227946"
+
+[[kv_namespaces]]
+binding = "UPLOADS"
+id = "9cebdcea600f4885a4910d7685bea948"

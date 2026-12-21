@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guild Steward — Today's Mission</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#f5ecd9">
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link
+      rel="preload"
+      href="./assets/fonts/cormorant-garamond-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link rel="stylesheet" href="./admin.css">
+    <script src="./config.js"></script>
+    <script type="module" src="./js/admin.js"></script>
+  </head>
+  <body class="admin-body">
+    <header class="admin-header">
+      <div class="admin-header__inner">
+        <a class="admin-brand" href="./">
+          <span class="admin-brand__mark" id="admin-brand-mark"></span>
+          <span class="admin-brand__text">
+            <strong>Today's Mission</strong>
+            <small>Guild Steward · 项目组</small>
+          </span>
+        </a>
+        <div class="admin-header__actions" id="admin-session-actions" hidden>
+          <a class="admin-header__link" href="./">Open site ↗</a>
+          <button class="admin-btn admin-btn--quiet" id="admin-refresh" type="button">
+            Refresh
+          </button>
+          <button class="admin-btn admin-btn--quiet" id="admin-logout" type="button">
+            Log out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="login-view" id="admin-login">
+        <div class="login-card">
+          <p class="admin-eyebrow">Project team only</p>
+          <h1>Guild Steward</h1>
+          <p class="login-lede">
+            Enter the admin key to review community moments and mission ideas before they join the
+            Guild.
+          </p>
+          <form id="admin-login-form" novalidate>
+            <label for="admin-key">Admin key</label>
+            <input
+              id="admin-key"
+              name="key"
+              type="password"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+            >
+            <p class="admin-form-error" id="admin-login-error" role="alert" hidden></p>
+            <button class="admin-btn admin-btn--primary admin-btn--wide" type="submit">
+              Enter the desk
+            </button>
+          </form>
+          <p class="login-hint">
+            The key is created on the server in <code>data/admin-key.txt</code>, or set with the
+            <code>ADMIN_KEY</code> environment variable. It is not shown on the public site.
+          </p>
+        </div>
+      </section>
+
+      <section class="admin-app" id="admin-app" hidden>
+        <div class="admin-hero">
+          <div>
+            <p class="admin-eyebrow">Guild Steward</p>
+            <h1>Moderation desk</h1>
+            <p class="admin-hero__lede">
+              A quiet queue for the people who keep Today's Mission kind, safe and welcoming.
+            </p>
+            <p class="admin-hero__date" id="admin-today"></p>
+          </div>
+          <button class="admin-btn admin-btn--primary" id="admin-refresh-main" type="button">
+            Refresh queue
+          </button>
+        </div>
+
+        <div class="stats-grid" id="admin-stats" aria-label="Project overview"></div>
+
+        <div class="admin-toolbar">
+          <div class="admin-tabs" role="tablist" aria-label="Moderation queues">
+            <button class="admin-tab is-active" id="admin-tab-posts" type="button" role="tab" aria-selected="true" data-admin-tab="posts">
+              Community posts
+            </button>
+            <button class="admin-tab" id="admin-tab-missions" type="button" role="tab" aria-selected="false" data-admin-tab="missions">
+              Mission ideas
+            </button>
+          </div>
+          <div class="admin-filters" id="admin-post-filters">
+            <button class="admin-filter is-active" type="button" data-post-status="pending">Pending</button>
+            <button class="admin-filter" type="button" data-post-status="published">Published</button>
+            <button class="admin-filter" type="button" data-post-status="all">All</button>
+          </div>
+          <div class="admin-filters" id="admin-mission-filters" hidden>
+            <button class="admin-filter is-active" type="button" data-mission-status="pending">Pending</button>
+            <button class="admin-filter" type="button" data-mission-status="all">All ideas</button>
+          </div>
+        </div>
+
+        <p class="admin-loading" id="admin-loading" hidden>Loading the queue…</p>
+        <section class="admin-panel" id="admin-panel" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <div class="admin-toast-stack" id="admin-toast-stack" role="status" aria-live="polite"></div>
+  </body>
+</html>

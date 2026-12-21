@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">A warm sunset over a school campus</title>
+  <desc id="desc">The sun sets behind a school building and trees, casting a golden glow across the running track.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#36365c"/>
+      <stop offset="0.33" stop-color="#7c4d75"/>
+      <stop offset="0.6" stop-color="#d76f69"/>
+      <stop offset="0.78" stop-color="#f2a267"/>
+      <stop offset="1" stop-color="#f8d49c"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff8d5" stop-opacity="1"/>
+      <stop offset="0.22" stop-color="#ffe29a" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#ffc46c" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffb65c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunDisc" cx="50%" cy="50%" r="55%">
+      <stop offset="0" stop-color="#fffbe8"/>
+      <stop offset="0.55" stop-color="#ffe5a3"/>
+      <stop offset="1" stop-color="#f8b768"/>
+    </radialGradient>
+    <linearGradient id="farHills" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#714c69"/>
+      <stop offset="1" stop-color="#3f3a54"/>
+    </linearGradient>
+    <linearGradient id="nearGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c4b45"/>
+      <stop offset="1" stop-color="#1d2d2b"/>
+    </linearGradient>
+    <linearGradient id="building" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b3348"/>
+      <stop offset="1" stop-color="#2a2737"/>
+    </linearGradient>
+    <linearGradient id="track" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#78444e"/>
+      <stop offset="0.5" stop-color="#a55b58"/>
+      <stop offset="1" stop-color="#6d3e4c"/>
+    </linearGradient>
+    <filter id="blur18" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="blur5" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="softGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.09"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#sky)"/>
+
+  <!-- high clouds -->
+  <g fill="#f7b6a0" opacity="0.23" filter="url(#blur18)">
+    <ellipse cx="250" cy="165" rx="240" ry="34"/>
+    <ellipse cx="850" cy="118" rx="280" ry="28"/>
+    <ellipse cx="580" cy="245" rx="220" ry="24"/>
+  </g>
+  <g fill="#f9c79f" opacity="0.26" filter="url(#blur5)">
+    <ellipse cx="300" cy="365" rx="260" ry="18"/>
+    <ellipse cx="930" cy="335" rx="250" ry="16"/>
+  </g>
+
+  <!-- sun and halo -->
+  <circle cx="790" cy="452" r="320" fill="url(#sunGlow)"/>
+  <circle cx="790" cy="452" r="88" fill="url(#sunDisc)"/>
+  <circle cx="790" cy="452" r="110" fill="#ffe6a9" opacity="0.42" filter="url(#blur18)"/>
+
+  <!-- birds -->
+  <g fill="none" stroke="#322d47" stroke-width="3" stroke-linecap="round" opacity="0.72">
+    <path d="M330 215c12-10 22-10 32 0c10-10 21-10 33 0"/>
+    <path d="M390 178c9-8 17-8 25 0c9-8 18-8 27 0"/>
+    <path d="M1000 200c8-7 16-7 23 0c8-7 16-7 24 0"/>
+  </g>
+
+  <!-- distant hills -->
+  <path d="M0 485C100 430 184 446 272 476c91 31 157 32 245 8c75-21 139-56 232-66c90-10 150 22 238 53c74 27 135 29 213 8v170H0z" fill="url(#farHills)" opacity="0.9"/>
+
+  <!-- distant trees -->
+  <g fill="#352f49" opacity="0.94">
+    <path d="M60 516c8-56 24-83 45-96c19 20 25 59 20 96z"/>
+    <path d="M112 506c18-71 48-106 77-119c25 32 31 82 24 128z"/>
+    <path d="M958 484c12-65 35-95 61-110c21 28 29 75 24 119z"/>
+    <path d="M1031 496c18-69 44-102 74-115c26 29 34 79 29 123z"/>
+    <path d="M1114 521c8-53 23-80 41-92c17 24 24 61 20 98z"/>
+  </g>
+
+  <!-- school building -->
+  <g>
+    <rect x="458" y="388" width="380" height="196" rx="3" fill="url(#building)"/>
+    <path d="M430 390l218-72l218 72z" fill="#392b40"/>
+    <rect x="431" y="388" width="434" height="13" fill="#5a3d50"/>
+    <rect x="600" y="294" width="96" height="116" fill="#483246"/>
+    <path d="M584 296l64-47l64 47z" fill="#34293e"/>
+    <circle cx="648" cy="334" r="22" fill="#f5d38a" opacity="0.88"/>
+    <circle cx="648" cy="334" r="15" fill="#6d4b4b"/>
+    <path d="M648 334v-10M648 334l7 4" fill="none" stroke="#f5d38a" stroke-width="2.5" stroke-linecap="round"/>
+    <g fill="#f8db93" opacity="0.9">
+      <rect x="477" y="425" width="31" height="58" rx="2"/>
+      <rect x="527" y="425" width="31" height="58" rx="2"/>
+      <rect x="577" y="425" width="31" height="58" rx="2"/>
+      <rect x="685" y="425" width="31" height="58" rx="2"/>
+      <rect x="735" y="425" width="31" height="58" rx="2"/>
+      <rect x="785" y="425" width="31" height="58" rx="2"/>
+      <rect x="477" y="508" width="31" height="47" rx="2"/>
+      <rect x="527" y="508" width="31" height="47" rx="2"/>
+      <rect x="737" y="508" width="31" height="47" rx="2"/>
+      <rect x="787" y="508" width="31" height="47" rx="2"/>
+    </g>
+    <g fill="#2a2234" opacity="0.75">
+      <rect x="477" y="452" width="31" height="31"/>
+      <rect x="527" y="452" width="31" height="31"/>
+      <rect x="577" y="452" width="31" height="31"/>
+      <rect x="685" y="452" width="31" height="31"/>
+      <rect x="735" y="452" width="31" height="31"/>
+      <rect x="785" y="452" width="31" height="31"/>
+    </g>
+    <rect x="614" y="491" width="68" height="93" rx="2" fill="#2d2435"/>
+    <path d="M620 583v-62c0-17 11-27 28-27s28 10 28 27v62z" fill="#4b3442"/>
+    <rect x="632" y="532" width="32" height="51" fill="#e3b776" opacity="0.72"/>
+    <path d="M430 390h434" stroke="#6e4b59" stroke-width="5" opacity="0.6"/>
+  </g>
+
+  <!-- lawn and track -->
+  <path d="M0 574c138-25 279-31 421-18c167 14 330 14 493-3c98-10 190-8 286 2v195H0z" fill="url(#nearGround)"/>
+  <path d="M-40 620c242-36 434-32 633-6c236 30 429 24 650-13v149H-40z" fill="url(#track)" opacity="0.94"/>
+  <g fill="none" stroke="#e2b27a" stroke-width="2" opacity="0.28">
+    <path d="M-20 642c251-32 446-26 646 0c238 31 427 24 617-10"/>
+    <path d="M-20 670c250-28 448-22 647 5c236 31 422 23 611-10"/>
+    <path d="M-20 700c249-24 449-18 648 9c234 30 419 22 607-10"/>
+  </g>
+
+  <!-- foreground tree/leaf silhouettes -->
+  <g fill="#182824">
+    <path d="M0 750V470c70 13 106 61 117 126c28-45 65-58 103-34c34 21 46 63 44 111c31-20 62-20 87 7c30-64 84-89 151-70c-27 25-44 59-49 102z" opacity="0.96"/>
+    <path d="M1200 750V498c-74 8-113 55-131 119c-26-38-59-48-91-23c-33 26-37 70-30 110c-33-13-62-4-84 26c-27-54-74-80-134-75c25 26 39 58 43 95z" opacity="0.94"/>
+  </g>
+
+  <!-- ground reflections -->
+  <g fill="#f6bd76" opacity="0.18" filter="url(#blur5)">
+    <ellipse cx="790" cy="622" rx="150" ry="9"/>
+    <ellipse cx="790" cy="660" rx="100" ry="6"/>
+  </g>
+
+  <rect width="1200" height="750" filter="url(#softGrain)" opacity="0.65"/>
+  <rect width="1200" height="750" fill="url(#vignette)"/>
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="47%" r="75%">
+      <stop offset="0.55" stop-color="#1b1a27" stop-opacity="0"/>
+      <stop offset="1" stop-color="#14131d" stop-opacity="0.33"/>
+    </radialGradient>
+  </defs>
+</svg>

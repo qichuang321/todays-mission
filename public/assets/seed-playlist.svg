@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">A little playlist shared between friends</title>
+  <desc id="desc">Golden headphones and floating music notes on a deep green background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#385948"/>
+      <stop offset="0.55" stop-color="#244234"/>
+      <stop offset="1" stop-color="#13291f"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="45%" r="50%">
+      <stop offset="0" stop-color="#eacb86" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#d1aa5e" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#d1aa5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4dfac"/>
+      <stop offset="0.45" stop-color="#d1a75d"/>
+      <stop offset="1" stop-color="#a67639"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#355b46"/>
+      <stop offset="1" stop-color="#172d23"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="12"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.1"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="600" cy="360" r="420" fill="url(#halo)"/>
+
+  <!-- stars / little lights -->
+  <g fill="#e9c982" opacity="0.72">
+    <path d="M178 155l5 14l14 5l-14 5l-5 14l-5-14l-14-5l14-5z"/>
+    <path d="M1005 177l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z"/>
+    <path d="M230 574l4 11l11 4l-11 4l-4 11l-4-11l-11-4l11-4z"/>
+    <path d="M960 532l5 13l13 5l-13 5l-5 13l-5-13l-13-5l13-5z"/>
+    <circle cx="300" cy="230" r="2.5"/>
+    <circle cx="922" cy="272" r="2.5"/>
+    <circle cx="210" cy="430" r="2"/>
+    <circle cx="1040" cy="402" r="2"/>
+    <circle cx="710" cy="124" r="2"/>
+    <circle cx="455" cy="614" r="2"/>
+  </g>
+
+  <!-- warm paper circle behind the headphones -->
+  <circle cx="600" cy="375" r="288" fill="#f1e2c2"/>
+  <circle cx="600" cy="375" r="288" fill="none" stroke="#cba058" stroke-width="4" opacity="0.9"/>
+  <circle cx="600" cy="375" r="270" fill="none" stroke="#b68b4d" stroke-width="2" opacity="0.45" stroke-dasharray="2 12"/>
+  <circle cx="600" cy="375" r="290" fill="none" stroke="#d8b36c" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- headphones -->
+  <g>
+    <path d="M405 395v-45c0-117 84-204 195-204s195 87 195 204v45" fill="none" stroke="url(#gold)" stroke-width="30" stroke-linecap="round"/>
+    <path d="M405 395v-45c0-117 84-204 195-204s195 87 195 204v45" fill="none" stroke="#f7e5b7" stroke-width="6" stroke-linecap="round" opacity="0.68"/>
+    <rect x="352" y="350" width="124" height="208" rx="58" fill="url(#cup)" stroke="#c99d52" stroke-width="6"/>
+    <rect x="724" y="350" width="124" height="208" rx="58" fill="url(#cup)" stroke="#c99d52" stroke-width="6"/>
+    <rect x="370" y="369" width="88" height="170" rx="44" fill="#1d3529" stroke="#e2bd78" stroke-width="3"/>
+    <rect x="742" y="369" width="88" height="170" rx="44" fill="#1d3529" stroke="#e2bd78" stroke-width="3"/>
+    <path d="M382 393v123M754 393v123" stroke="#8baf8e" stroke-width="3" opacity="0.38" stroke-linecap="round"/>
+    <circle cx="600" cy="170" r="18" fill="#d6b36c"/>
+    <circle cx="600" cy="170" r="7" fill="#294738"/>
+  </g>
+
+  <!-- music notes -->
+  <g fill="#b8853f" filter="url(#glow)">
+    <g transform="translate(246 268) rotate(-8)">
+      <ellipse cx="31" cy="83" rx="24" ry="17" transform="rotate(-23 31 83)"/>
+      <rect x="48" y="4" width="8" height="80" rx="4"/>
+      <path d="M56 8c26 5 38 19 38 41c-7-12-21-18-38-18z"/>
+    </g>
+    <g transform="translate(950 250) rotate(11)">
+      <ellipse cx="20" cy="83" rx="22" ry="16" transform="rotate(-23 20 83)"/>
+      <rect x="36" y="8" width="8" height="76" rx="4"/>
+      <path d="M44 12c24 4 35 17 35 37c-7-10-19-16-35-16z"/>
+    </g>
+    <g transform="translate(590 80)">
+      <ellipse cx="24" cy="84" rx="23" ry="16" transform="rotate(-23 24 84)"/>
+      <rect x="42" y="4" width="7" height="81" rx="3.5"/>
+      <path d="M49 8c25 5 37 18 37 39c-7-11-20-17-37-17z"/>
+    </g>
+  </g>
+
+  <!-- sound waves -->
+  <g fill="none" stroke="#d5b16a" stroke-width="5" stroke-linecap="round" opacity="0.55">
+    <path d="M280 505c-34 40-34 79 0 113"/>
+    <path d="M232 482c-56 55-56 118 0 163"/>
+    <path d="M920 505c34 40 34 79 0 113"/>
+    <path d="M968 482c56 55 56 118 0 163"/>
+  </g>
+
+  <!-- leaves in corners -->
+  <g fill="#183326" opacity="0.92">
+    <path d="M0 750V570c90 8 135 68 162 180z"/>
+    <path d="M1200 750V582c-83 5-132 65-161 168z"/>
+  </g>
+  <g fill="none" stroke="#6f8f6d" stroke-width="3" opacity="0.45">
+    <path d="M0 600c55 12 91 45 113 104"/>
+    <path d="M1200 610c-55 10-89 40-112 93"/>
+  </g>
+
+  <rect width="1200" height="750" filter="url(#grain)" opacity="0.7"/>
+  <rect width="1200" height="750" fill="url(#vignette)"/>
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="75%">
+      <stop offset="0.55" stop-color="#0b1812" stop-opacity="0"/>
+      <stop offset="1" stop-color="#08130e" stop-opacity="0.4"/>
+    </radialGradient>
+  </defs>
+</svg>
