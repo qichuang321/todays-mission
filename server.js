@@ -864,6 +864,26 @@ async function handleApi(req, res, url) {
       return;
     }
 
+    if (pathname === '/api/admin/posts/bulk-delete' && method === 'POST') {
+      const body = await readJson(req);
+      const ids = Array.isArray(body.ids)
+        ? [...new Set(body.ids.map((id) => String(id || '')).filter(Boolean))].slice(0, 100)
+        : [];
+      if (!ids.length) throw new HttpError(400, 'NO_POSTS_SELECTED');
+      let deleted = 0;
+      const failed = [];
+      for (const id of ids) {
+        try {
+          await removePost(id);
+          deleted += 1;
+        } catch (error) {
+          failed.push({ id, error: error.code || error.message || 'DELETE_FAILED' });
+        }
+      }
+      sendJson(res, 200, { ok: true, deleted, failed });
+      return;
+    }
+
     const adminPostMatch = /^\/api\/admin\/posts\/([^/]+)$/.exec(pathname);
     if (adminPostMatch && method === 'PATCH') {
       const postId = decodeURIComponent(adminPostMatch[1]);

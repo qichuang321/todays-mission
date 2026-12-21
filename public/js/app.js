@@ -123,18 +123,6 @@ function categoryPill(category) {
   return `<span class="category-pill">${icon(categoryIcon(category))} ${escapeHtml(categoryLabel(category))}</span>`;
 }
 
-function readToday() {
-  const saved = storage.get(KEYS.today);
-  if (!saved || typeof saved !== 'object' || !saved.mission || typeof saved.mission.id !== 'string') {
-    return null;
-  }
-  if (saved.date !== localDateString()) {
-    storage.remove(KEYS.today);
-    return null;
-  }
-  return saved;
-}
-
 function readLog() {
   const saved = storage.get(KEYS.log, []);
   if (!Array.isArray(saved)) return [];
@@ -163,10 +151,10 @@ function readRecent() {
   return Array.isArray(saved) ? saved.filter((id) => typeof id === 'string').slice(-12) : [];
 }
 
-function saveToday(today) {
+function setToday(today) {
+  // The current quest is intentionally kept in memory only. A reload draws a
+  // fresh quest, while completed quests stay in the local quest log.
   state.today = today || null;
-  if (today) storage.set(KEYS.today, today);
-  else storage.remove(KEYS.today);
 }
 
 function saveRecent(id) {
@@ -451,6 +439,15 @@ function updateQuestUI() {
   updateQuestActionsOnly();
 }
 
+function scheduleEntryDraw() {
+  if (state.route !== '/' || state.today || state.drawing) return;
+  requestAnimationFrame(() => {
+    if (state.route === '/' && !state.today && !state.drawing) {
+      drawMission(false);
+    }
+  });
+}
+
 async function drawMission(redraw = false) {
   if (state.drawing) return;
   state.drawing = true;
@@ -486,7 +483,7 @@ async function drawMission(redraw = false) {
       completed: false,
       drawnAt: new Date().toISOString(),
     };
-    saveToday(today);
+    setToday(today);
     saveRecent(mission.id);
     state.drawing = false;
     updateQuestUI();
@@ -522,7 +519,6 @@ function completeMission() {
   if (!state.today || state.today.completed) return;
   state.today.completed = true;
   state.today.completedAt = new Date().toISOString();
-  saveToday(state.today);
   addLogEntry(state.today);
   updateQuestUI();
   showToast(t('draw.completedToast'));
@@ -1530,7 +1526,7 @@ async function clearLog() {
   if (!confirmed) return;
   state.log = [];
   storage.remove(KEYS.log);
-  if (state.today?.completed) saveToday(null);
+  if (state.today?.completed) setToday(null);
   showToast(t('log.cleared'));
   if (state.route === '/log') renderRoute({ preserveScroll: true });
 }
@@ -1576,8 +1572,8 @@ function renderPosterSheet() {
           <div class="poster-step">
             <span class="poster-step__num">1</span>
             <div>
-              <p class="poster-step__en">Scan the QR and draw a random daily mission.</p>
-              <p class="poster-step__zh">扫码，随机领取一个今日任务。</p>
+              <p class="poster-step__en">Scan the QR and draw a random mission.</p>
+              <p class="poster-step__zh">扫码，随机领取一个小任务。</p>
             </div>
           </div>
           <div class="poster-step">
@@ -1838,7 +1834,6 @@ function renderRoute({ preserveScroll = false } = {}) {
   if (!main) return;
 
   state.route = rawPath;
-  state.today = readToday();
   state.log = readLog();
   state.recent = readRecent();
   document.body.dataset.route = meta?.name || 'notfound';
@@ -1860,6 +1855,7 @@ function renderRoute({ preserveScroll = false } = {}) {
     if (!state.missions.length) {
       ensureMissions().catch(() => {});
     }
+    scheduleEntryDraw();
   } else if (rawPath === '/community') {
     main.innerHTML = renderCommunityPage();
     loadCommunityFeed();
@@ -2152,20 +2148,15 @@ function bindEvents() {
   };
   window.addEventListener('popstate', handleLocationChange);
   window.addEventListener('hashchange', handleLocationChange);
-
-  window.addEventListener('focus', () => {
-    if (state.route === '/' && state.today && state.today.date !== localDateString()) {
-      state.today = null;
-      storage.remove(KEYS.today);
-      updateQuestUI();
-    }
-  });
 }
 
 function init() {
   state.lang = detectLanguage();
   setLanguage(state.lang);
-  state.today = readToday();
+  state.today = null;
+  // Older versions kept the current quest here. Clear it so a reload always
+  // starts with a fresh draw instead of restoring yesterday's card.
+  storage.remove(KEYS.today);
   state.log = readLog();
   state.recent = readRecent();
   getDeviceId();

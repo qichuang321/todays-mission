@@ -153,6 +153,36 @@ async function main() {
   response = await request(`/api/posts/${postId}`, { method: 'DELETE', device: deviceA });
   check('the author can delete the post', response.status === 200, response.data);
 
+  const postOne = await request('/api/posts', {
+    method: 'POST',
+    device: deviceA,
+    body: { missionId: 'social-01', text: 'Bulk delete example one.' },
+  });
+  const postTwo = await request('/api/posts', {
+    method: 'POST',
+    device: 'smoke-device-c-0123456789',
+    body: { missionId: 'kindness-01', text: 'Bulk delete example two.' },
+  });
+  response = await request('/api/admin/posts/bulk-delete', {
+    method: 'POST',
+    admin: adminKey,
+    body: { ids: [postOne.data.post?.id, postTwo.data.post?.id] },
+  });
+  check(
+    'admin can bulk delete posts',
+    response.status === 200 && response.data.deleted === 2 && response.data.failed?.length === 0,
+    response.data,
+  );
+
+  response = await request('/api/admin/posts?status=all', { admin: adminKey });
+  check(
+    'bulk deleted posts are gone from the admin list',
+    !response.data.posts?.some(
+      (post) => post.id === postOne.data.post?.id || post.id === postTwo.data.post?.id,
+    ),
+    { count: response.data.posts?.length },
+  );
+
   const idea = {
     category: 'kindness',
     en: 'Write a short thank-you note to someone who helped you this week.',

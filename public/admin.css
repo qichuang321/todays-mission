@@ -614,10 +614,56 @@ p {
   line-height: 1.6;
 }
 
+.queue-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: rgba(255, 251, 242, 0.6);
+}
+
+.queue-toolbar__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.queue-toolbar input,
+.mod-select input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+
+.mod-select {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  cursor: pointer;
+}
+
 .queue-list {
   display: flex;
   flex-direction: column;
   gap: 13px;
+}
+
+.mod-card.is-selected {
+  border-color: rgba(169, 82, 72, 0.5);
+  background:
+    linear-gradient(180deg, rgba(255, 249, 243, 0.96), rgba(250, 238, 227, 0.94));
+  box-shadow: 0 20px 45px -34px rgba(110, 57, 39, 0.5);
 }
 
 .mod-card {

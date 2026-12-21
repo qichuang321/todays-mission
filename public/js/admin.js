@@ -5,11 +5,12 @@ const sessionKey = 'tm.admin.key';
 const state = {
   key: '',
   tab: 'posts',
-  postStatus: 'pending',
+  postStatus: 'all',
   missionStatus: 'pending',
   overview: null,
   posts: [],
   missions: [],
+  selectedPosts: new Set(),
   loading: false,
 };
 
@@ -62,6 +63,7 @@ function setLoading(loading) {
     const button = $(id);
     if (button) button.disabled = loading;
   });
+  syncBulkToolbar();
 }
 
 function showLogin(message = '') {
@@ -203,6 +205,7 @@ function queueEmpty(title, text) {
 function renderPostModeration(post) {
   const image = resolveImageUrl(post.imageUrl);
   const mission = post.missionEn || post.missionZh || 'Mission';
+  const selected = state.selectedPosts.has(post.id);
   const actions = [];
   if (post.status !== 'published') {
     actions.push(
@@ -223,8 +226,13 @@ function renderPostModeration(post) {
       data-admin-action="delete-post" data-id="${escapeHtml(post.id)}">Delete</button>`,
   );
 
-  return `<article class="mod-card${post.hidden ? ' is-ssr' : ''}">
+  return `<article class="mod-card${post.hidden ? ' is-ssr' : ''}${selected ? ' is-selected' : ''}">
     <div class="mod-card__head">
+      <label class="mod-select">
+        <input type="checkbox" data-select-post="${escapeHtml(post.id)}" ${
+          selected ? 'checked' : ''
+        } aria-label="Select post for bulk deletion">
+      </label>
       ${statusChip(post.status)}
       <span class="chip chip--category">${escapeHtml(categoryLabels[post.category] || post.category)}</span>
       ${post.hidden ? '<span class="chip chip--ssr">SSR</span>' : ''}
@@ -242,6 +250,24 @@ function renderPostModeration(post) {
   </article>`;
 }
 
+function selectedPostIds() {
+  return state.posts.filter((post) => state.selectedPosts.has(post.id)).map((post) => post.id);
+}
+
+function syncBulkToolbar() {
+  const ids = selectedPostIds();
+  const button = $('admin-bulk-delete');
+  const selectAll = $('admin-select-all-posts');
+  if (button) {
+    button.disabled = ids.length === 0 || state.loading;
+    button.textContent = ids.length ? `Delete selected (${ids.length})` : 'Delete selected';
+  }
+  if (selectAll) {
+    selectAll.checked = state.posts.length > 0 && ids.length === state.posts.length;
+    selectAll.indeterminate = ids.length > 0 && ids.length < state.posts.length;
+  }
+}
+
 function renderPosts() {
   const panel = $('admin-panel');
   if (!panel) return;
@@ -254,7 +280,17 @@ function renderPosts() {
     );
     return;
   }
-  panel.innerHTML = `<div class="queue-list">${state.posts.map(renderPostModeration).join('')}</div>`;
+  panel.innerHTML = `<div class="queue-toolbar">
+      <label class="queue-toolbar__check">
+        <input type="checkbox" id="admin-select-all-posts">
+        <span>Select all posts in this view</span>
+      </label>
+      <button class="admin-btn admin-btn--danger admin-btn--small" id="admin-bulk-delete" type="button" disabled>
+        Delete selected
+      </button>
+    </div>
+    <div class="queue-list">${state.posts.map(renderPostModeration).join('')}</div>`;
+  syncBulkToolbar();
 }
 
 function renderMissionIdeaBlocks(mission) {
@@ -388,9 +424,38 @@ async function refreshAll({ silent = false } = {}) {
     state.overview = overviewData.overview;
     state.posts = Array.isArray(postsData.posts) ? postsData.posts : [];
     state.missions = Array.isArray(missionsData.missions) ? missionsData.missions : [];
+    state.selectedPosts.clear();
     renderOverview();
     renderPanel();
     if (!silent) toast('Queue refreshed.');
+  } catch (error) {
+    handleRequestError(error);
+  } finally {
+    setLoading(false);
+  }
+}
+
+async function performBulkDelete() {
+  const ids = selectedPostIds();
+  if (!ids.length) return;
+  const confirmed = window.confirm(
+    `Delete ${ids.length} selected post${ids.length === 1 ? '' : 's'} permanently? Their images and likes will also be removed.`,
+  );
+  if (!confirmed) return;
+  setLoading(true);
+  try {
+    const result = await adminRequest('/api/admin/posts/bulk-delete', {
+      method: 'POST',
+      body: { ids },
+    });
+    const failed = Array.isArray(result.failed) ? result.failed.length : 0;
+    if (failed) {
+      toast(`Deleted ${result.deleted} post(s); ${failed} could not be deleted.`, 'error');
+    } else {
+      toast(`Deleted ${result.deleted} post(s) permanently.`);
+    }
+    state.selectedPosts.clear();
+    await refreshAll({ silent: true });
   } catch (error) {
     handleRequestError(error);
   } finally {
@@ -549,6 +614,7 @@ function initAdmin() {
     const tab = target.closest('[data-admin-tab]');
     if (tab) {
       state.tab = tab.getAttribute('data-admin-tab') || 'posts';
+      state.selectedPosts.clear();
       renderPanel();
       return;
     }
@@ -556,6 +622,7 @@ function initAdmin() {
     const postStatus = target.closest('[data-post-status]');
     if (postStatus) {
       state.postStatus = postStatus.getAttribute('data-post-status') || 'pending';
+      state.selectedPosts.clear();
       syncToolbar();
       setLoading(true);
       loadPosts()
@@ -568,6 +635,7 @@ function initAdmin() {
     const missionStatus = target.closest('[data-mission-status]');
     if (missionStatus) {
       state.missionStatus = missionStatus.getAttribute('data-mission-status') || 'pending';
+      state.selectedPosts.clear();
       syncToolbar();
       setLoading(true);
       loadMissions()
@@ -577,12 +645,43 @@ function initAdmin() {
       return;
     }
 
+    if (target.closest('#admin-bulk-delete')) {
+      performBulkDelete();
+      return;
+    }
+
     const actionButton = target.closest('[data-admin-action]');
     if (actionButton) {
       const action = actionButton.getAttribute('data-admin-action') || '';
       const id = actionButton.getAttribute('data-id') || '';
       if (action.endsWith('-post')) performPostAction(action, id);
       else if (action === 'reject-mission') performMissionReject(id);
+    }
+  });
+
+  document.addEventListener('change', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+
+    if (target.id === 'admin-select-all-posts') {
+      for (const post of state.posts) {
+        if (target.checked) state.selectedPosts.add(post.id);
+        else state.selectedPosts.delete(post.id);
+      }
+      document.querySelectorAll('[data-select-post]').forEach((checkbox) => {
+        checkbox.checked = target.checked;
+        checkbox.closest('.mod-card')?.classList.toggle('is-selected', target.checked);
+      });
+      syncBulkToolbar();
+      return;
+    }
+
+    if (target.matches('[data-select-post]')) {
+      const id = target.getAttribute('data-select-post') || '';
+      if (target.checked) state.selectedPosts.add(id);
+      else state.selectedPosts.delete(id);
+      target.closest('.mod-card')?.classList.toggle('is-selected', target.checked);
+      syncBulkToolbar();
     }
   });
 
