@@ -65,8 +65,7 @@ db.exec(`
     is_example INTEGER NOT NULL DEFAULT 0,
     local_date TEXT NOT NULL,
     created_at TEXT NOT NULL,
-    reviewed_at TEXT,
-    UNIQUE(device_id, local_date)
+    reviewed_at TEXT
   );
 
   CREATE TABLE IF NOT EXISTS post_likes (
@@ -93,6 +92,61 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_posts_device ON posts(device_id, created_at);
   CREATE INDEX IF NOT EXISTS idx_event_day ON event_log(local_date, type);
 `);
+
+function migrateMultiplePostsPerDay() {
+  const table = db
+    .prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'posts'")
+    .get();
+  if (!table?.sql || !/UNIQUE\s*\(\s*device_id\s*,\s*local_date\s*\)/i.test(table.sql)) {
+    return;
+  }
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.exec(`
+      ALTER TABLE posts RENAME TO posts_old;
+
+      CREATE TABLE posts (
+        id TEXT PRIMARY KEY,
+        device_id TEXT NOT NULL,
+        alias TEXT NOT NULL,
+        mission_id TEXT,
+        mission_en TEXT NOT NULL DEFAULT '',
+        mission_zh TEXT NOT NULL DEFAULT '',
+        category TEXT NOT NULL,
+        hidden INTEGER NOT NULL DEFAULT 0,
+        text TEXT NOT NULL,
+        image_path TEXT,
+        status TEXT NOT NULL DEFAULT 'pending',
+        is_example INTEGER NOT NULL DEFAULT 0,
+        local_date TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        reviewed_at TEXT
+      );
+
+      INSERT INTO posts (
+        id, device_id, alias, mission_id, mission_en, mission_zh, category, hidden,
+        text, image_path, status, is_example, local_date, created_at, reviewed_at
+      )
+      SELECT
+        id, device_id, alias, mission_id, mission_en, mission_zh, category, hidden,
+        text, image_path, status, is_example, local_date, created_at, reviewed_at
+      FROM posts_old;
+
+      DROP TABLE posts_old;
+
+      CREATE INDEX IF NOT EXISTS idx_posts_status ON posts(status, created_at);
+      CREATE INDEX IF NOT EXISTS idx_posts_device ON posts(device_id, created_at);
+    `);
+    db.exec('COMMIT');
+    console.log('  Migrated local posts table: removed the one-post-per-day constraint.');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+migrateMultiplePostsPerDay();
 
 class HttpError extends Error {
   constructor(status, code, message) {
@@ -692,10 +746,6 @@ async function handleApi(req, res, url) {
     if (!missionRow) throw new HttpError(404, 'MISSION_NOT_FOUND');
 
     const today = localDate();
-    const existing = db
-      .prepare('SELECT id FROM posts WHERE device_id = ? AND local_date = ?')
-      .get(deviceId, today);
-    if (existing) throw new HttpError(409, 'ALREADY_POSTED_TODAY');
 
     const id = `post-${crypto.randomUUID()}`;
     let imagePath = null;
@@ -732,9 +782,6 @@ async function handleApi(req, res, url) {
     } catch (error) {
       if (parsedImage) {
         await fsp.unlink(path.join(UPLOAD_DIR, path.basename(imagePath))).catch(() => {});
-      }
-      if (String(error.message || '').includes('UNIQUE')) {
-        throw new HttpError(409, 'ALREADY_POSTED_TODAY');
       }
       throw error;
     }

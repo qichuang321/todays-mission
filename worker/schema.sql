@@ -34,8 +34,7 @@ CREATE TABLE IF NOT EXISTS posts (
   is_example INTEGER NOT NULL DEFAULT 0,
   local_date TEXT NOT NULL,
   created_at TEXT NOT NULL,
-  reviewed_at TEXT,
-  UNIQUE(device_id, local_date)
+  reviewed_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS post_likes (

@@ -49,7 +49,7 @@
 ### 2. 社区板
 
 - 匿名分享任务经历，只能看点赞，**没有评论区**
-- 每条分享最多一张图片；同一个浏览器每天最多发布一条
+- 每条分享最多一张图片；同一个浏览器可以连续发布多条，不再限制每天一条
 - 新分享进入「等待项目组审核」，审核通过后才显示在社区板
 - 支持社区 / 精选·SSR / 我的分享 三个视图
 - 浏览器本地记录设备标识，因此「我的分享」只显示当前浏览器发布的内容
@@ -68,7 +68,7 @@
 
 - 只存在当前浏览器的 `localStorage`
 - 显示完成任务数、本周完成数、有记录的天数
-- 保留每天的任务快照，任务池以后变更也不会影响旧日志
+- 保留每次完成的任务快照，任务池以后变更也不会影响旧日志
 - 可以清空日志；已发布的匿名分享不受影响
 - 清除浏览器数据或换浏览器后，日志不会同步，这是提案中「同一浏览器、不注册账号」的设计
 
@@ -153,6 +153,16 @@ npx wrangler d1 execute todays-mission --remote --file worker/seed.sql
 npx wrangler secret put ADMIN_KEY --project-name todays-mission-backend
 ```
 
+旧版 D1 数据库（`posts` 表含 `UNIQUE(device_id, local_date)`）升级时需要先备份，再执行迁移：
+
+```powershell
+cd cloudflare
+wrangler d1 export todays-mission --remote --output ../data/backups/d1-before-multiple-posts.sql
+wrangler d1 execute todays-mission --remote --file ../worker/migrations/001_allow_multiple_posts.sql
+```
+
+本地 Node 版本启动时也会自动检测并迁移旧数据库，不需要手动操作。
+
 > 不要把真实密钥提交到仓库。线上的 `ADMIN_KEY` 只保存在 Cloudflare Secret 中；本机副本在 `data/worker-admin-key.txt`（已加入 `.gitignore`）。
 
 ### GitHub Pages 前端
@@ -209,7 +219,7 @@ node scripts/smoke-test.mjs
 如果 PowerShell 允许运行 npm 脚本，也可以用 `npm.cmd test`。测试会启动一个使用临时数据目录的隔离 Node 服务器，不会改动本地或线上数据。覆盖：
 
 - 35 个初始任务与 4 条示例分享
-- 匿名分享进入审核、每日一条限制
+- 匿名分享进入审核、同一浏览器可连续发布多条
 - 管理员鉴权、动态审核发布
 - 点赞 / 取消点赞
 - 非作者不能删除、作者可以删除
@@ -247,7 +257,8 @@ todays-mission/
 ├─ worker/
 │  ├─ index.js                Cloudflare / Pages Functions 共用 API 路由
 │  ├─ schema.sql              D1 表结构
-│  └─ seed.sql                初始任务与示例分享
+│  ├─ seed.sql                初始任务与示例分享
+│  └─ migrations/             D1 数据库升级脚本
 ├─ cloudflare/
 │  ├─ functions/[[path]].js   Pages Functions 入口
 │  ├─ wrangler.toml           D1 / KV 绑定

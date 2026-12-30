@@ -456,12 +456,6 @@ async function handleApi(req, env, url) {
     if (!missionRow) throw new HttpError(404, 'MISSION_NOT_FOUND');
 
     const today = localDate(env);
-    const existing = await env.DB.prepare(
-      'SELECT id FROM posts WHERE device_id = ? AND local_date = ?',
-    )
-      .bind(deviceId, today)
-      .first();
-    if (existing) throw new HttpError(409, 'ALREADY_POSTED_TODAY');
 
     const id = `post-${crypto.randomUUID()}`;
     let imagePath = null;
@@ -501,9 +495,6 @@ async function handleApi(req, env, url) {
         .run();
     } catch (error) {
       if (uploadedKey) await env.UPLOADS.delete(uploadedKey).catch(() => {});
-      if (String(error?.message || '').includes('UNIQUE')) {
-        throw new HttpError(409, 'ALREADY_POSTED_TODAY');
-      }
       throw error;
     }
 

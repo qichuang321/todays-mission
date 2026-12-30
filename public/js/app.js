@@ -1118,8 +1118,7 @@ async function handleComposeSubmit() {
     }
   } catch (error) {
     let message = t('compose.genericError');
-    if (error?.code === 'ALREADY_POSTED_TODAY') message = t('compose.already');
-    else if (error?.code === 'IMAGE_PERMISSION_REQUIRED') message = t('compose.permissionError');
+    if (error?.code === 'IMAGE_PERMISSION_REQUIRED') message = t('compose.permissionError');
     else if (error?.code === 'INVALID_IMAGE' || error?.code === 'IMAGE_TOO_LARGE') {
       message = t('compose.photoError');
     } else if (error?.code === 'POST_TOO_SHORT') message = t('compose.missing');

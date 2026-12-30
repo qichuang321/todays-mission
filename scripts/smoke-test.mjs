@@ -115,7 +115,14 @@ async function main() {
   const postId = response.data.post?.id;
 
   response = await request('/api/posts', { method: 'POST', device: deviceA, body: postBody });
-  check('a second post on the same day is rejected', response.status === 409 && response.data.error === 'ALREADY_POSTED_TODAY', response.data);
+  check(
+    'the same browser can post more than once in a day',
+    response.status === 201 && response.data.post?.status === 'pending',
+    response.data,
+  );
+  const secondPostId = response.data.post?.id;
+  response = await request(`/api/posts/${secondPostId}`, { method: 'DELETE', device: deviceA });
+  check('extra post can be removed by its author', response.status === 200, response.data);
 
   response = await request('/api/admin/overview');
   check('admin overview requires a key', response.status === 401, response.data);
